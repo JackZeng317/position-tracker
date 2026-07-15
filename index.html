@@ -101,9 +101,8 @@
     <div class="cashgrid">
       <div class="fld"><label>HKD 現金</label><input type="number" id="cashHkd" step="any" placeholder="0"></div>
       <div class="fld"><label>USD 現金</label><input type="number" id="cashUsd" step="any" placeholder="0"></div>
-      <div class="fld"><label>現金合計（HKD等價）</label><div class="eqv" id="cashEquiv">—</div></div>
     </div>
-    <div class="hint">現金不計入持倉成本與盈虧，但會併入「總資產（HKD等價）」。匯率沿用上方設定的 1 USD ≈ <span id="cashRate">7.8</span> HKD。</div>
+    <div class="hint">現金與持倉分開顯示，不強制合併；HKD 與 USD 各自獨立，避免匯率波動造成誤導。現金不計入持倉成本與盈虧。</div>
   </div>
 
   <div class="panel">
@@ -180,7 +179,7 @@
 const LS_KEY = "position_tracker_web_v1";
 const SEED_TRADES = [{"id": 1, "date": "2026-07-14", "market": "港股", "code": "02830", "name": "南方沙特", "side": "買入", "price": 85.6, "qty": 10, "fee": 0.0, "count": "Y", "source": "截圖基準"}, {"id": 2, "date": "2026-07-14", "market": "港股", "code": "03153", "name": "南方日經225", "side": "買入", "price": 85.82, "qty": 50, "fee": 0.0, "count": "Y", "source": "截圖基準"}, {"id": 3, "date": "2026-07-14", "market": "港股", "code": "07299", "name": "南方兩倍做多黃金", "side": "買入", "price": 38.5, "qty": 200, "fee": 0.0, "count": "Y", "source": "截圖基準"}, {"id": 4, "date": "2026-07-14", "market": "港股", "code": "07709", "name": "南方兩倍做多海力士", "side": "買入", "price": 88.237, "qty": 700, "fee": 0.0, "count": "Y", "source": "截圖基準"}, {"id": 5, "date": "2026-07-14", "market": "港股", "code": "07747", "name": "南方兩倍做多三星電子", "side": "買入", "price": 299.0, "qty": 100, "fee": 0.0, "count": "Y", "source": "截圖基準"}, {"id": 6, "date": "2026-07-14", "market": "美股", "code": "AAOX", "name": "2倍做多AAOI ETF-Tradr", "side": "買入", "price": 64.407, "qty": 47, "fee": 0.0, "count": "Y", "source": "截圖基準"}, {"id": 7, "date": "2026-07-14", "market": "美股", "code": "NVDX", "name": "2倍做多NVDA ETF-T-Rex", "side": "買入", "price": 22.52, "qty": 45, "fee": 0.0, "count": "Y", "source": "截圖基準"}, {"id": 8, "date": "2026-07-14", "market": "美股", "code": "SMCX", "name": "2倍做多SMCI ETF-Defiance", "side": "買入", "price": 35.0, "qty": 28, "fee": 0.0, "count": "Y", "source": "截圖基準"}, {"id": 9, "date": "2026-07-14", "market": "美股", "code": "SPCF", "name": "2倍做多SpaceX ETF-ProShares", "side": "買入", "price": 25.1, "qty": 23, "fee": 0.0, "count": "Y", "source": "截圖基準"}, {"id": 10, "date": "2026-07-14", "market": "美股", "code": "SPCX", "name": "SpaceX", "side": "買入", "price": 164.97, "qty": 2.3337, "fee": 0.0, "count": "Y", "source": "截圖基準"}, {"id": 11, "date": "2026-07-14", "market": "美股", "code": "SQQQ", "name": "三倍做空納指ETF-ProShares", "side": "買入", "price": 207.948, "qty": 0.3372, "fee": 0.0, "count": "Y", "source": "截圖基準"}, {"id": 12, "date": "2026-06-12", "market": "美股", "code": "TQQQ", "name": "三倍做多納指ETF-ProShares", "side": "買入", "price": 75.690041, "qty": 11.8906, "fee": 2.02, "count": "Y", "source": "CSV成交"}, {"id": 13, "date": "2026-06-12", "market": "美股", "code": "TQQQ", "name": "三倍做多納指ETF-ProShares", "side": "賣出", "price": 77.11, "qty": 5.0, "fee": 2.03, "count": "Y", "source": "CSV成交"}, {"id": 14, "date": "2026-06-15", "market": "美股", "code": "TQQQ", "name": "三倍做多納指ETF-ProShares", "side": "賣出", "price": 83.593591, "qty": 6.8906, "fee": 2.05, "count": "Y", "source": "CSV成交"}, {"id": 15, "date": "2026-06-11", "market": "港股", "code": "02186", "name": "綠葉製藥", "side": "賣出", "price": 1.87, "qty": 500.0, "fee": 19.12, "count": "Y", "source": "CSV成交"}, {"id": 16, "date": "2026-05-08", "market": "美股", "code": "STXL", "name": "2倍做多STX ETF-Defiance", "side": "買入", "price": 35.4, "qty": 20.0, "fee": 2.05, "count": "Y", "source": "CSV成交"}, {"id": 17, "date": "2026-06-09", "market": "美股", "code": "STXL", "name": "2倍做多STX ETF-Defiance", "side": "賣出", "price": 36.76, "qty": 20.0, "fee": 2.08, "count": "Y", "source": "CSV成交"}, {"id": 18, "date": "2026-05-27", "market": "美股", "code": "FUTG", "name": "2倍做多富途ETF-Leverage Shares", "side": "買入", "price": 4.97, "qty": 100.0, "fee": 2.29, "count": "Y", "source": "CSV成交"}, {"id": 19, "date": "2026-05-29", "market": "美股", "code": "FUTG", "name": "2倍做多富途ETF-Leverage Shares", "side": "買入", "price": 4.35, "qty": 68.0, "fee": 2.19, "count": "Y", "source": "CSV成交"}, {"id": 20, "date": "2026-06-08", "market": "美股", "code": "FUTG", "name": "2倍做多富途ETF-Leverage Shares", "side": "賣出", "price": 3.115, "qty": 84.0, "fee": 2.27, "count": "Y", "source": "CSV成交"}, {"id": 21, "date": "2026-06-08", "market": "美股", "code": "FUTG", "name": "2倍做多富途ETF-Leverage Shares", "side": "賣出", "price": 3.090357, "qty": 84.0, "fee": 2.27, "count": "Y", "source": "CSV成交"}, {"id": 22, "date": "2026-06-03", "market": "美股", "code": "MVLL", "name": "2倍做多MRVL ETF-GraniteShares", "side": "買入", "price": 209.85, "qty": 5.0, "fee": 2.01, "count": "Y", "source": "CSV成交"}, {"id": 23, "date": "2026-06-04", "market": "美股", "code": "MVLL", "name": "2倍做多MRVL ETF-GraniteShares", "side": "賣出", "price": 211.0, "qty": 5.0, "fee": 2.04, "count": "Y", "source": "CSV成交"}, {"id": 24, "date": "2024-10-07", "market": "港股", "code": "02822", "name": "南方A50", "side": "買入", "price": 16.0, "qty": 200.0, "fee": 20.27, "count": "Y", "source": "CSV成交"}, {"id": 25, "date": "2026-05-07", "market": "港股", "code": "02822", "name": "南方A50", "side": "賣出", "price": 16.18, "qty": 200.0, "fee": 18.41, "count": "Y", "source": "CSV成交"}, {"id": 26, "date": "2025-08-13", "market": "港股", "code": "01093", "name": "石藥集團", "side": "賣出", "price": 10.6, "qty": 2000.0, "fee": 46.05, "count": "Y", "source": "CSV成交"}, {"id": 27, "date": "2024-09-30", "market": "港股", "code": "03033", "name": "南方恒生科技", "side": "買入", "price": 4.602, "qty": 600.0, "fee": 20.23, "count": "Y", "source": "CSV成交"}, {"id": 28, "date": "2024-10-10", "market": "港股", "code": "03033", "name": "南方恒生科技", "side": "賣出", "price": 4.74, "qty": 600.0, "fee": 20.24, "count": "Y", "source": "CSV成交"}];
 const SEED_PRICES = {"02830": 78.32, "03153": 133.5, "07299": 20.58, "07709": 65.2, "07747": 95.3, "AAOX": 20.807, "NVDX": 18.28, "SMCX": 7.83, "SPCF": 17.51, "SPCX": 143.11, "SQQQ": 38.37, "TQQQ": null, "02186": null, "STXL": null, "FUTG": null, "MVLL": null, "02822": null, "01093": null, "03033": null};
-const GEN_DATE = "2026-07-15 23:47";
+const GEN_DATE = "2026-07-16 00:00";
 const DEFAULT_CASH = {hkd:52320.54, usd:1299.33};
 
 let state = load() || seedState();
@@ -256,7 +255,6 @@ function render(){
   let totalMV=0, totalUnreal=0, totalRealized=0, totalFee=0, totalCost=0, held=0;
   const cashHkd = Number(state.cash.hkd)||0;
   const cashUsd = Number(state.cash.usd)||0;
-  const cashEquiv = cashHkd + cashUsd*rate;
   positions.forEach(p=>{
     const f = p.ccy==="USD"?rate:1;
     totalMV += p.mv*f;
@@ -274,14 +272,11 @@ function render(){
     <div class="kpi"><div class="label">總已實現盈虧</div><div class="val ${cls(totalRealized)}">${sign(totalRealized)}</div></div>
     <div class="kpi"><div class="label">總持倉成本（HKD等價）</div><div class="val">${fmt(totalCost,2)}</div></div>
     <div class="kpi"><div class="label">累計費用（HKD等價）</div><div class="val">${fmt(totalFee,2)}</div></div>
-    <div class="kpi"><div class="label">總資產（HKD等價）</div><div class="val">${fmt(totalMV+cashEquiv,2)}</div></div>
   `;
 
   // 現金倉位面板
   document.getElementById("cashHkd").value = cashHkd;
   document.getElementById("cashUsd").value = cashUsd;
-  document.getElementById("cashRate").textContent = rate;
-  document.getElementById("cashEquiv").textContent = fmt(cashEquiv,2);
 
   const pb = document.getElementById("posBody");
   pb.innerHTML = positions.map(p=>{
